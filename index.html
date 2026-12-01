@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Fronte/Retro Manuale • HP Smart Tank</title>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <style>
+    :root {
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --text: #1c1c1e;
+      --muted: #6e6e73;
+      --accent: #007aff;
+      --accent-dark: #0056b3;
+      --accent-soft: #e8f2ff;
+      --green: #28a745;
+      --green-soft: #eaf8ee;
+      --amber: #b26a00;
+      --amber-soft: #fff8e6;
+      --amber-border: #f5c242;
+      --border: #d1d1d6;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      padding-bottom: 32px;
+    }
+
+    header {
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Upload area */
+    .upload-box {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      display: block;
+      transition: all 0.2s ease;
+      background: #fafafa;
+    }
+
+    .upload-box:hover, .upload-box:active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .upload-icon {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    #status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* Range selector */
+    .range-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #ececef;
+    }
+
+    .range-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .btn-recalc {
+      padding: 10px 14px;
+      background: var(--text);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    .btn-recalc:active {
+      opacity: 0.85;
+    }
+
+    .range-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+
+    /* Pass cards */
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .badge-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .pass-desc {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    a.btn {
+      flex: 1;
+      min-width: 145px;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.15s ease;
+    }
+
+    a.btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    a.btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    a.btn-secondary {
+      background: #e5e5ea;
+      color: var(--text);
+    }
+
+    a.btn-secondary:hover {
+      background: #d8d8df;
+    }
+
+    /* Interactive Animation Guide */
+    .stepper-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .step-tab {
+      border: 1px solid var(--border);
+      background: #f9f9fb;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .step-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .stage-wrapper {
+      background: #f8f9fc;
+      border: 1px solid #e5e5ea;
+      border-radius: 12px;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .anim-scene {
+      display: none;
+    }
+
+    .anim-scene.active {
+      display: block;
+    }
+
+    svg.printer-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .scene-caption {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--text);
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #ececef;
+    }
+
+    .anim-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: #e5e5ea;
+      border: none;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ctrl-btn.primary {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tip-box {
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber-border);
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: #4a3500;
+      margin-top: 12px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* SVG Keyframe Animations */
+    @keyframes feedIn {
+      0%   { transform: translateY(-18px); opacity: 0.3; }
+      35%  { transform: translateY(14px); opacity: 1; }
+      100% { transform: translateY(14px); opacity: 0; }
+    }
+
+    @keyframes feedOut {
+      0%, 25% { transform: translateY(-16px); opacity: 0; }
+      65%     { transform: translateY(14px); opacity: 1; }
+      90%     { transform: translateY(14px); opacity: 1; }
+      100%    { transform: translateY(14px); opacity: 0.2; }
+    }
+
+    @keyframes flipPulse {
+      0%, 100% { transform: scaleY(1); }
+      50%      { transform: scaleY(0.15); }
+    }
+
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    .paused * {
+      animation-play-state: paused !important;
+    }
+
+    .anim-feed-in {
+      animation: feedIn 2.8s infinite ease-in-out;
+    }
+
+    .anim-feed-out {
+      animation: feedOut 2.8s infinite ease-in-out;
+    }
+
+    .anim-flip-card {
+      transform-origin: 210px 115px;
+      animation: flipPulse 2.8s infinite ease-in-out;
+    }
+
+    .anim-arrow {
+      animation: arrowBounce 1.4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Fronte/Retro Manuale</h1>
+      <p class="subtitle">Prepara le due passate per HP Smart Tank 5100 direttamente sul dispositivo, senza inviare file online.</p>
+    </header>
+
+    <!-- 1. Caricamento PDF -->
+    <div class="card">
+      <label class="upload-box" for="pdfInput">
+        <span class="upload-icon">📄</span>
+        <strong>Tocca qui per scegliere il PDF</strong><br>
+        <span style="font-size: 0.82rem; color: var(--muted);">Elaborazione 100% locale su iPhone, iPad e Mac</span>
+      </label>
+      <input type="file" id="pdfInput" accept="application/pdf" />
+      <div id="status"></div>
+
+      <div id="rangeBox" class="range-box hidden">
+        <div class="range-row">
+          <div class="field">
+            <label for="startPage">Dalla pagina</label>
+            <input type="number" id="startPage" min="1" value="1" />
+          </div>
+          <div class="field">
+            <label for="endPage">Alla pagina</label>
+            <input type="number" id="endPage" min="1" value="1" />
+          </div>
+          <button type="button" id="recalcBtn" class="btn-recalc">Aggiorna</button>
+        </div>
+        <p class="range-hint">💡 Suggerimento: per documenti lunghi (es. 90 pagine), puoi dividere in due blocchi (es. 1–44 e 45–90) così il vassoio di uscita non si riempie troppo.</p>
+      </div>
+    </div>
+
+    <!-- 2. Risultati Passata 1 e 2 -->
+    <div id="results" class="hidden">
+      <div class="card">
+        <span class="badge badge-blue">PASSATA 1 • FRONTE</span>
+        <h3 style="margin: 2px 0 6px; font-size: 1.05rem;">Pagine Dispari (ordine normale)</h3>
+        <p id="oddInfo" class="pass-desc"></p>
+        <div class="btn-group">
+          <a id="openOdd" class="btn btn-primary" target="_blank" rel="noopener">Apri per Stampare</a>
+          <a id="dlOdd" class="btn btn-secondary">Scarica PDF</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-green">PASSATA 2 • RETRO</span>
+        <h3 style="margin: 2px 0 6px; font-size: 1.05rem;">Pagine Pari (ordine inverso)</h3>
+        <p id="evenInfo" class="pass-desc"></p>
+        <div class="btn-group">
+          <a id="openEven" class="btn btn-primary" target="_blank" rel="noopener">Apri per Stampare</a>
+          <a id="dlEven" class="btn btn-secondary">Scarica PDF</a>
+        </div>
+        <div class="tip-box">
+          <strong>Prima di avviare la Passata 2:</strong> aspetta 2 minuti che l'inchiostro asciughi, prendi il mazzo senza mischiarlo e segui lo schema animato qui sotto.
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Guida Visiva Animata -->
+    <div class="card">
+      <div class="card-title">
+        <span>Guida visiva: verso dei fogli</span>
+      </div>
+
+      <div class="stepper-tabs">
+        <button type="button" class="step-tab active" data-step="1">1. Passata Dispari</button>
+        <button type="button" class="step-tab" data-step="2">2. Gira il Mazzo</button>
+        <button type="button" class="step-tab" data-step="3">3. Passata Pari</button>
+      </div>
+
+      <div id="stageWrapper" class="stage-wrapper">
+        <!-- SCENA 1 -->
+        <div class="anim-scene active" data-scene="1">
+          <svg class="printer-svg" viewBox="0 0 420 225">
+            <!-- Vassoio posteriore -->
+            <polygon points="145,92 132,32 288,32 275,92" fill="#d8dde6" stroke="#8e96a4" stroke-width="2"/>
+            <text x="210" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="#4a5568">Vassoio posteriore (fogli bianchi)</text>
+
+            <!-- Foglio che scende -->
+            <g class="anim-feed-in">
+              <rect x="160" y="38" width="100" height="50" rx="3" fill="#ffffff" stroke="#007aff" stroke-width="2"/>
+              <text x="210" y="66" text-anchor="middle" font-size="10" font-weight="600" fill="#007aff">Fogli bianchi</text>
+            </g>
+
+            <!-- Corpo stampante -->
+            <rect x="115" y="88" width="190" height="72" rx="12" fill="#2c313a"/>
+            <rect x="132" y="102" width="156" height="14" rx="4" fill="#1a1d24"/>
+            <circle cx="282" cy="136" r="5" fill="#34c759"/>
+            <text x="210" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">HP Smart Tank 5100</text>
+
+            <!-- Vassoio uscita anteriore -->
+            <polygon points="135,160 105,212 315,212 285,160" fill="#e5e9f0" stroke="#8e96a4" stroke-width="2"/>
+
+            <!-- Foglio stampato che esce -->
+            <g class="anim-feed-out">
+              <rect x="155" y="156" width="110" height="44" rx="3" fill="#ffffff" stroke="#1c1c1e" stroke-width="1.5"/>
+              <line x1="168" y1="166" x2="235" y2="166" stroke="#1c1c1e" stroke-width="2"/>
+              <line x1="168" y1="174" x2="250" y2="174" stroke="#6e6e73" stroke-width="1.5"/>
+              <line x1="168" y1="181" x2="242" y2="181" stroke="#6e6e73" stroke-width="1.5"/>
+              <text x="210" y="194" text-anchor="middle" font-size="9.5" font-weight="700" fill="#007aff">LATO STAMPATO VERSO L'ALTO</text>
+            </g>
+          </svg>
+          <div class="scene-caption">
+            <strong>Passata 1:</strong> carica i fogli bianchi nel vassoio posteriore. Escono sul davanti con il <strong>testo rivolto verso l'alto</strong> (pagina 1 in fondo, ultima pagina dispari in cima).
+          </div>
+        </div>
+
+        <!-- SCENA 2 -->
+        <div class="anim-scene" data-scene="2">
+          <svg class="printer-svg" viewBox="0 0 420 225">
+            <!-- Mazzo a sinistra (come esce) -->
+            <text x="82" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1c1e">1. Come esce</text>
+            <rect x="32" y="36" width="100" height="132" rx="6" fill="#ffffff" stroke="#1c1c1e" stroke-width="2"/>
+            <rect x="32" y="36" width="100" height="22" rx="5" fill="#e8f2ff"/>
+            <text x="82" y="51" text-anchor="middle" font-size="9.5" font-weight="700" fill="#007aff">INTESTAZIONE ↑</text>
+            <line x1="45" y1="72" x2="115" y2="72" stroke="#1c1c1e" stroke-width="2"/>
+            <line x1="45" y1="84" x2="118" y2="84" stroke="#6e6e73" stroke-width="1.5"/>
+            <line x1="45" y1="96" x2="105" y2="96" stroke="#6e6e73" stroke-width="1.5"/>
+            <text x="82" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1c1c1e">Testo davanti</text>
+            <text x="82" y="146" text-anchor="middle" font-size="8.5" fill="#6e6e73">(Ultima dispari in cima)</text>
+
+            <!-- Centro: Ribaltamento verticale -->
+            <text x="210" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#007aff">2. Ribalta verticale</text>
+            <g class="anim-flip-card">
+              <rect x="172" y="65" width="76" height="96" rx="6" fill="#e8f2ff" stroke="#007aff" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="210" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#007aff">Capovolgi</text>
+              <text x="210" y="124" text-anchor="middle" font-size="9.5" font-weight="600" fill="#007aff">dal basso ↑</text>
+            </g>
+            <path d="M 145 148 Q 210 198 275 148" fill="none" stroke="#007aff" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+            <defs>
+              <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#007aff"/>
+              </marker>
+            </defs>
+
+            <!-- Mazzo a destra (pronto da inserire) -->
+            <text x="338" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#28a745">3. Pronto da inserire</text>
+            <rect x="288" y="36" width="100" height="132" rx="6" fill="#ffffff" stroke="#28a745" stroke-width="2.5"/>
+            <rect x="288" y="36" width="100" height="22" rx="5" fill="#eaf8ee"/>
+            <text x="338" y="51" text-anchor="middle" font-size="9.5" font-weight="700" fill="#28a745">INTESTAZIONE ↑</text>
+            <text x="338" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#28a745">LATO BIANCO</text>
+            <text x="338" y="114" text-anchor="middle" font-size="9.5" font-weight="600" fill="#28a745">verso di te</text>
+            <text x="338" y="146" text-anchor="middle" font-size="8.5" fill="#6e6e73">(Stampato dietro)</text>
+
+            <!-- Nota errore da evitare -->
+            <rect x="26" y="184" width="368" height="32" rx="8" fill="#fff2f2" stroke="#f5c6cb"/>
+            <text x="210" y="204" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b02a37">⚠️ NON ruotare il foglio in senso orario/antiorario, altrimenti il retro verrà capovolto.</text>
+          </svg>
+          <div class="scene-caption">
+            <strong>Come girare i fogli:</strong> prendi l'intero mazzo così com'è e <strong>capovolgilo in verticale</strong> (portando il bordo basso verso l'alto). L'intestazione resta in alto, mentre il <strong>lato bianco</strong> guarda verso di te.
+          </div>
+        </div>
+
+        <!-- SCENA 3 -->
+        <div class="anim-scene" data-scene="3">
+          <svg class="printer-svg" viewBox="0 0 420 225">
+            <!-- Vassoio posteriore -->
+            <polygon points="145,92 132,32 288,32 275,92" fill="#d8dde6" stroke="#8e96a4" stroke-width="2"/>
+            <text x="210" y="21" text-anchor="middle" font-size="10.5" font-weight="700" fill="#28a745">Lato BIANCO rivolto verso di te • Testo in alto ↑</text>
+
+            <!-- Mazzo reinserito -->
+            <g class="anim-feed-in">
+              <rect x="160" y="38" width="100" height="50" rx="3" fill="#ffffff" stroke="#28a745" stroke-width="2.2"/>
+              <text x="210" y="60" text-anchor="middle" font-size="9.5" font-weight="700" fill="#28a745">Lato bianco davanti</text>
+              <text x="210" y="73" text-anchor="middle" font-size="8.5" fill="#6e6e73">(Stampato verso il muro)</text>
+            </g>
+
+            <!-- Freccia operatore -->
+            <g class="anim-arrow">
+              <text x="64" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#1c1c1e">Tu guardi</text>
+              <text x="64" y="77" text-anchor="middle" font-size="10" font-weight="700" fill="#28a745">il lato bianco →</text>
+            </g>
+
+            <!-- Corpo stampante -->
+            <rect x="115" y="88" width="190" height="72" rx="12" fill="#2c313a"/>
+            <rect x="132" y="102" width="156" height="14" rx="4" fill="#1a1d24"/>
+            <circle cx="282" cy="136" r="5" fill="#34c759"/>
+            <text x="210" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">HP Smart Tank 5100</text>
+
+            <!-- Vassoio uscita anteriore -->
+            <polygon points="135,160 105,212 315,212 285,160" fill="#e5e9f0" stroke="#8e96a4" stroke-width="2"/>
+
+            <!-- Foglio completo che esce -->
+            <g class="anim-feed-out">
+              <rect x="155" y="156" width="110" height="44" rx="3" fill="#ffffff" stroke="#28a745" stroke-width="2"/>
+              <line x1="168" y1="166" x2="235" y2="166" stroke="#1c1c1e" stroke-width="2"/>
+              <line x1="168" y1="174" x2="250" y2="174" stroke="#6e6e73" stroke-width="1.5"/>
+              <text x="210" y="192" text-anchor="middle" font-size="9.5" font-weight="700" fill="#28a745">FRONTE + RETRO COMPLETO ✓</text>
+            </g>
+          </svg>
+          <div class="scene-caption">
+            <strong>Passata 2:</strong> reinserisci il mazzo nel vassoio posteriore con il <strong>lato bianco verso di te</strong> e il lato già stampato verso il retro. La stampante pescherà per primo l'ultimo foglio stampando le pari al contrario.
+          </div>
+        </div>
+      </div>
+
+      <div class="anim-controls">
+        <button type="button" id="toggleAnimBtn" class="ctrl-btn">⏸ Pausa animazione</button>
+        <div style="display: flex; gap: 6px;">
+          <button type="button" id="prevStepBtn" class="ctrl-btn">← Indietro</button>
+          <button type="button" id="nextStepBtn" class="ctrl-btn primary">Avanti →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const { PDFDocument } = PDFLib;
+    let currentPdfBytes = null;
+    let currentFileName = 'documento';
+    let totalDocPages = 0;
+    let oddUrl = null;
+    let evenUrl = null;
+
+    const pdfInput = document.getElementById('pdfInput');
+    const statusEl = document.getElementById('status');
+    const rangeBox = document.getElementById('rangeBox');
+    const startInput = document.getElementById('startPage');
+    const endInput = document.getElementById('endPage');
+    const recalcBtn = document.getElementById('recalcBtn');
+    const resultsEl = document.getElementById('results');
+
+    pdfInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      statusEl.textContent = 'Lettura del PDF in corso...';
+      resultsEl.classList.add('hidden');
+      rangeBox.classList.add('hidden');
+
+      try {
+        currentPdfBytes = await file.arrayBuffer();
+        currentFileName = file.name.replace(/\.pdf$/i, '');
+
+        const srcDoc = await PDFDocument.load(currentPdfBytes);
+        totalDocPages = srcDoc.getPageCount();
+
+        if (totalDocPages < 2) {
+          statusEl.textContent = 'Il PDF ha solo 1 pagina: puoi stamparlo direttamente.';
+          return;
+        }
+
+        startInput.min = 1;
+        startInput.max = totalDocPages;
+        startInput.value = 1;
+
+        endInput.min = 1;
+        endInput.max = totalDocPages;
+        endInput.value = totalDocPages;
+
+        rangeBox.classList.remove('hidden');
+        await generateSplitPdfs();
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = 'Errore nella lettura del PDF (verifica che non sia protetto da password).';
+      }
+    });
+
+    recalcBtn.addEventListener('click', generateSplitPdfs);
+
+    async function generateSplitPdfs() {
+      if (!currentPdfBytes) return;
+
+      let start = parseInt(startInput.value, 10) || 1;
+      let end = parseInt(endInput.value, 10) || totalDocPages;
+
+      if (start < 1) start = 1;
+      if (end > totalDocPages) end = totalDocPages;
+      if (start >= end) {
+        statusEl.textContent = 'Intervallo non valido: seleziona almeno 2 pagine.';
+        resultsEl.classList.add('hidden');
+        return;
+      }
+
+      startInput.value = start;
+      endInput.value = end;
+
+      statusEl.textContent = 'Generazione file fronte/retro...';
+
+      try {
+        if (oddUrl) URL.revokeObjectURL(oddUrl);
+        if (evenUrl) URL.revokeObjectURL(evenUrl);
+
+        const srcDoc = await PDFDocument.load(currentPdfBytes);
+        const startIdx = start - 1;
+        const endIdx = end - 1;
+        const selectedCount = end - start + 1;
+
+        // Passata 1: pagine dispari relative all'intervallo (1a, 3a, 5a...)
+        const oddDoc = await PDFDocument.create();
+        const oddIndices = [];
+        for (let i = startIdx; i <= endIdx; i += 2) {
+          oddIndices.push(i);
+        }
+        const copiedOdd = await oddDoc.copyPages(srcDoc, oddIndices);
+        copiedOdd.forEach(p => oddDoc.addPage(p));
+
+        // Passata 2: pagine pari relative all'intervallo invertite (...6a, 4a, 2a)
+        const evenDoc = await PDFDocument.create();
+        const evenIndices = [];
+        for (let i = startIdx + 1; i <= endIdx; i += 2) {
+          evenIndices.push(i);
+        }
+        evenIndices.reverse();
+
+        // Se il blocco ha un numero dispari di pagine, aggiungi una pagina bianca iniziale
+        let addedBlank = false;
+        if (selectedCount % 2 !== 0) {
+          const lastOddPage = srcDoc.getPage(endIdx);
+          const { width, height } = lastOddPage.getSize();
+          evenDoc.addPage([width, height]);
+          addedBlank = true;
+        }
+
+        const copiedEven = await evenDoc.copyPages(srcDoc, evenIndices);
+        copiedEven.forEach(p => evenDoc.addPage(p));
+
+        const oddBytes = await oddDoc.save();
+        const evenBytes = await evenDoc.save();
+
+        oddUrl = URL.createObjectURL(new Blob([oddBytes], { type: 'application/pdf' }));
+        evenUrl = URL.createObjectURL(new Blob([evenBytes], { type: 'application/pdf' }));
+
+        const rangeSuffix = (start === 1 && end === totalDocPages) ? '' : `_pag_${start}-${end}`;
+
+        document.getElementById('openOdd').href = oddUrl;
+        document.getElementById('dlOdd').href = oddUrl;
+        document.getElementById('dlOdd').download = `${currentFileName}${rangeSuffix}_1_DISPARI.pdf`;
+        document.getElementById('oddInfo').textContent =
+          `${oddIndices.length} fogli fisici da caricare (pagine ${start}, ${start + 2}... fino a ${oddIndices[oddIndices.length - 1] + 1}).`;
+
+        document.getElementById('openEven').href = evenUrl;
+        document.getElementById('dlEven').href = evenUrl;
+        document.getElementById('dlEven').download = `${currentFileName}${rangeSuffix}_2_PARI_INVERTITE.pdf`;
+        document.getElementById('evenInfo').textContent =
+          `${evenDoc.getPageCount()} pagine pronte per il retro${addedBlank ? ' (inclusa 1 pagina bianca iniziale per non sfasare l’ultimo foglio)' : ''}.`;
+
+        statusEl.textContent = `Pronto: elaborate ${selectedCount} pagine (su ${totalDocPages} totali) → ${oddIndices.length} fogli di carta.`;
+        resultsEl.classList.remove('hidden');
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = 'Errore durante la creazione dei file.';
+      }
+    }
+
+    // Controlli animazione interattiva
+    let currentStep = 1;
+    const totalSteps = 3;
+    const tabs = document.querySelectorAll('.step-tab');
+    const scenes = document.querySelectorAll('.anim-scene');
+    const stageWrapper = document.getElementById('stageWrapper');
+    const toggleAnimBtn = document.getElementById('toggleAnimBtn');
+
+    function setStep(step) {
+      currentStep = step;
+      tabs.forEach(t => t.classList.toggle('active', Number(t.dataset.step) === step));
+      scenes.forEach(s => s.classList.toggle('active', Number(s.dataset.scene) === step));
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => setStep(Number(tab.dataset.step)));
+    });
+
+    document.getElementById('prevStepBtn').addEventListener('click', () => {
+      setStep(currentStep === 1 ? totalSteps : currentStep - 1);
+    });
+
+    document.getElementById('nextStepBtn').addEventListener('click', () => {
+      setStep(currentStep === totalSteps ? 1 : currentStep + 1);
+    });
+
+    toggleAnimBtn.addEventListener('click', () => {
+      const isPaused = stageWrapper.classList.toggle('paused');
+      toggleAnimBtn.textContent = isPaused ? '▶ Riprendi animazione' : '⏸ Pausa animazione';
+    });
+  </script>
+</body>
+</html>
